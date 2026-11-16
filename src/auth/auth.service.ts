@@ -166,7 +166,15 @@ export class AuthService {
 
       const services = rawServices.map(s => {
         const svc = serviceMap.get(s.serviceId);
-        const chu = svc?.chuId ? chuMap.get(svc.chuId) ?? null : null;
+        const fiche = svc?.chuId ? chuMap.get(svc.chuId) ?? null : null;
+        // Jeton allégé : la fiche CHU est répétée pour chaque service, et un
+        // compte à ~10 services dépassait la taille d'en-tête admise par nginx
+        // (400 « Request Header Or Cookie Too Large »). On ne garde que ce que
+        // les fronts lisent dans le jeton ; adresse, téléphone, e-mail et
+        // responsable restent disponibles dans le registre des CHU (GET /chu).
+        const chu = fiche
+          ? { id: fiche.id, name: fiche.name ?? null, logoUrl: fiche.logoUrl ?? null }
+          : null;
         return {
           serviceId: s.serviceId,
           serviceName: svc?.name ?? null,
