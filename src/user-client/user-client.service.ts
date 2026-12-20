@@ -98,4 +98,17 @@ export class UserClientService {
       ),
     );
   }
+
+  /** Nombre d'utilisateurs actifs (page de connexion, 20/12/2026). */
+  async compterUtilisateursActifs(): Promise<number> {
+    const data = await this.request<{ users?: unknown[]; total?: number }>(() =>
+      firstValueFrom(
+        this.httpService.get('/users?isActive=true', { headers: this.authHeaders() }).pipe(
+          timeout(10000),
+          catchError((err) => throwError(() => err)),
+        ),
+      ),
+    );
+    return typeof data?.total === 'number' ? data.total : Array.isArray(data?.users) ? data.users.length : 0;
+  }
 }
