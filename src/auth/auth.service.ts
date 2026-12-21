@@ -139,6 +139,12 @@ export class AuthService {
         throw new UnauthorizedException('Identifiants incorrects');
       }
 
+      // Compte désactivé par l'administrateur : on le garde (son nom reste
+      // sur les dossiers qu'il a remplis) mais il ne peut plus se connecter.
+      if (userData.isActive === false) {
+        throw new UnauthorizedException("Compte désactivé : adressez-vous à l'administrateur");
+      }
+
       const rawServices = (userData.serviceRoles ?? []).map((sr: any) => ({
         serviceId: sr.serviceId,
         roleId: sr.roleId,
