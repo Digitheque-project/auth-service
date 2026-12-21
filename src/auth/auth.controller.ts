@@ -1,10 +1,11 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
 
 import { ApiBearerAuth, ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
+import { AdminGuard } from 'src/common/guards/admin.guard';
 import { Public } from 'src/common/decorators/public.decorator';
 import { UserClientService } from 'src/user-client/user-client.service';
 
@@ -37,7 +38,8 @@ export class AuthController {
   }
 
   @Post('register')
-  @Public()
+  @ApiBearerAuth()
+  @UseGuards(AdminGuard)
   @ApiOperation({
     summary: 'Créer un utilisateur',
   })
