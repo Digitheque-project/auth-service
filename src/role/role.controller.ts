@@ -8,7 +8,7 @@ import {
   Post,
   UseGuards,
 } from '@nestjs/common';
-import { AdminGuard } from '../common/guards/admin.guard';
+import { DeveloppeurGuard } from '../common/guards/developpeur.guard';
 
 import {
   ApiBearerAuth,
@@ -31,7 +31,7 @@ export class RoleController {
 
   // CREATE
   @Post()
-  @UseGuards(AdminGuard)
+  @UseGuards(DeveloppeurGuard)
   @ApiOperation({
     summary: 'Créer un rôle',
   })
@@ -66,7 +66,7 @@ export class RoleController {
 
   // UPDATE
   @Patch(':id')
-  @UseGuards(AdminGuard)
+  @UseGuards(DeveloppeurGuard)
   @ApiOperation({
     summary: 'Modifier un rôle',
   })
@@ -79,7 +79,7 @@ export class RoleController {
 
   // DELETE
   @Delete(':id')
-  @UseGuards(AdminGuard)
+  @UseGuards(DeveloppeurGuard)
   @ApiOperation({
     summary: 'Supprimer un rôle',
   })

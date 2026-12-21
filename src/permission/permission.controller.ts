@@ -8,7 +8,7 @@ import {
   Post,
   UseGuards,
 } from '@nestjs/common';
-import { AdminGuard } from '../common/guards/admin.guard';
+import { DeveloppeurGuard } from '../common/guards/developpeur.guard';
 
 import {
   ApiBearerAuth,
@@ -31,7 +31,7 @@ export class PermissionController {
 
   // CREATE
   @Post()
-  @UseGuards(AdminGuard)
+  @UseGuards(DeveloppeurGuard)
   @ApiOperation({
     summary: 'Créer une permission',
   })
@@ -66,7 +66,7 @@ export class PermissionController {
 
   // UPDATE
   @Patch(':id')
-  @UseGuards(AdminGuard)
+  @UseGuards(DeveloppeurGuard)
   @ApiOperation({
     summary: 'Modifier une permission',
   })
@@ -79,7 +79,7 @@ export class PermissionController {
 
   // DELETE
   @Delete(':id')
-  @UseGuards(AdminGuard)
+  @UseGuards(DeveloppeurGuard)
   @ApiOperation({
     summary: 'Supprimer une permission',
   })

@@ -5,10 +5,9 @@ import { CanActivate, ExecutionContext, ForbiddenException, Injectable } from '@
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
- * Création / modification / suppression des rôles et permissions : réservées à
- * l'administrateur (un rôle « Admin », même règle que les pages d'administration
- * du front) et aux jetons de service. Un utilisateur connecté ordinaire ne peut
- * plus changer ses propres droits ; la lecture reste ouverte aux services.
+ * Réservé à l'administrateur (rôle « Admin », même règle que l'Administration)
+ * et aux jetons de service. Les rôles et permissions relèvent, eux, du
+ * DeveloppeurGuard.
  */
 @Injectable()
 export class AdminGuard implements CanActivate {
